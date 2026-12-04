@@ -1,6 +1,5 @@
 // Mauro Martinez Montes
 // EDA33
-// Coste: 
 
 #include <iostream>
 #include <stdexcept>
@@ -8,6 +7,9 @@
 #include <sstream>
 #include <vector>
 #include <list>
+#include <map>
+#include <unordered_map>
+#include <set>
 
 using namespace std;
 
@@ -17,40 +19,78 @@ using Caducidad = string;
 
 class GestorMedicamentos {
 private:
+    // Palabra clave -> medicamentos
+    unordered_map<Keyword, set<Medicamento>> byKeyword;
+    // Medicamento -> cajas
+    unordered_map<Medicamento, map<Caducidad, int>> stock;
+    // Fecha -> medicamento
+    map<Caducidad, set<Medicamento>> byFecha;
 
 public:
-    // Complejidad:
-    GestorMedicamentos() {
+    // Complejidad: O(1)
+    GestorMedicamentos() {};
 
-    };
-
-    // Complejidad:
+    // Complejidad: O(log(n)), n = numero de elementos a insertar
     void comprar(Medicamento const& nombre, Caducidad const& fecha, int unids, list<Keyword> const& keywords) {
+        for (Keyword const& k : keywords)
+            byKeyword[k].insert(nombre);
 
+        if (unids > 0) {
+            auto res = stock[nombre].emplace(fecha, 0);
+            res.first->second += unids;
+            if (res.second)
+                byFecha[fecha].insert(nombre);
+        }
     }
 
-    // Complejidad:
+    // Complejidad: O(n), n = numero de cajas en stock
     list<pair<int, Caducidad>> existencias(Medicamento const& nombre) {
-        list<pair<int, Caducidad>> a;
-
-        return a;
+        list<pair<int, Caducidad>> exis;
+        auto med = stock.find(nombre);
+        if (med != stock.end())
+            for (auto const& [f, unids] : med->second)
+                exis.push_back({ unids, f });
+        return exis;
     }
 
-    // Complejidad:
+    // Complejidad: O(log(n)), n = numero de cajas en stock
     void consumir(Medicamento const& nombre) {
-
+        auto med = stock.find(nombre);
+        if (med != stock.end()) {
+            auto caja = med->second.begin();
+            if (--caja->second == 0) {
+                auto indice = byFecha.find(caja->first);
+                indice->second.erase(nombre);
+                if (indice->second.empty())
+                    byFecha.erase(indice);
+                med->second.erase(caja);
+                if (med->second.empty())
+                    stock.erase(med);
+            }
+        }
     }
 
-    // Complejidad:
+    // Complejidad: O(1)
     list<Medicamento> buscar(Keyword const& keyword) {
-        list<Medicamento> a;
-
-        return a;
+        auto it = byKeyword.find(keyword);
+        if (it != byKeyword.end()) {
+            return list<Medicamento>(it->second.begin(), it->second.end());
+        }
+        else return {};
     }
 
-    // Complejidad:
+    // Complejidad: O(n), n = cajas caducadas
     void quitarCaducados(Caducidad const& fecha) {
-
+        auto indice = byFecha.begin();
+        while (indice != byFecha.end() && indice->first < fecha) {
+            for (Medicamento const& nombre : indice->second) {
+                auto med = stock.find(nombre);
+                med->second.erase(med->second.begin());
+                if (med->second.empty()) 
+                    stock.erase(med);
+            }
+            indice = byFecha.erase(indice);
+        }
     }
 };
 
