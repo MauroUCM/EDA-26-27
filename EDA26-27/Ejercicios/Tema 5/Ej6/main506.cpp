@@ -1,11 +1,12 @@
 // Mauro Martinez Montes
 // EDA33
-// Coste: 
+// Coste: O(n), siendo n el tamaño del queue que recibe la insercion
 
 #include <iostream>
 #include <iomanip>
 #include <fstream>
 #include <vector>
+#include "queue_eda.h"
 
 using namespace std;
 
@@ -17,13 +18,41 @@ void resolver() {
 
 // Resuelve un caso de prueba, leyendo de la entrada la
 // configuración, y escribiendo la respuesta
-void resuelveCaso() {
+void resuelveCaso() { 
     // leer los datos de la entrada
+    queue<int> mQueue, OGqueue, colegas;
+    int pring, aux;
+    
+    cin >> aux;
+    while (aux != -1)
+    {
+        mQueue.push(aux);
+        cin >> aux;
+    }
+    OGqueue = mQueue;
 
+    cin >> pring >> aux;
+    while (aux != -1)
+    {
+        colegas.push(aux);
+        cin >> aux;
+    }
+
+    mQueue.colar(pring, colegas);
 
     // escribir sol
-
-
+    while (!OGqueue.empty())
+    {
+        cout << OGqueue.front() << " ";
+        OGqueue.pop();
+    }
+    cout << "\n";
+    while (!mQueue.empty())
+    {
+        cout << mQueue.front() << " ";
+        mQueue.pop();
+    }
+    cout << "\n";
 }
 
 int main() {

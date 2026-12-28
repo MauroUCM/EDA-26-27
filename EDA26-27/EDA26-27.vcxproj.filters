@@ -141,9 +141,12 @@
     <ClInclude Include="Ejercicios\Tema 5\Ej5\queue_eda.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="Ejercicios\Tema 5\Ej6\queue_eda.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ejercicios\Tema 8\Ej12\main812.cpp">
+    <ClCompile Include="Ejercicios\Tema 5\Ej6\main506.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>

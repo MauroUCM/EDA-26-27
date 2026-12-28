@@ -243,11 +243,12 @@
     <ClInclude Include="Ejercicios\Tema 5\Ej3\LinkedListStack.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej4\queue_eda.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej5\queue_eda.h" />
+    <ClInclude Include="Ejercicios\Tema 5\Ej6\queue_eda.h" />
     <ClInclude Include="Ejercicios\Tema 6\Ej10\bintree_eda.h" />
     <ClInclude Include="Ejercicios\Tema 6\Ej1\bintree_eda.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ejercicios\Tema 8\Ej12\main812.cpp" />
+    <ClCompile Include="Ejercicios\Tema 5\Ej6\main506.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
