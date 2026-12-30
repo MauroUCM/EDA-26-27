@@ -38,8 +38,6 @@ void resuelveCaso() {
         cout << num << " ";
     }
     cout << "\n";
-    
-
 }
 
 int main() {
