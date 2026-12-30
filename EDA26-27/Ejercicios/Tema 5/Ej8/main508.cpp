@@ -1,6 +1,6 @@
 // Mauro Martinez Montes
 // EDA33
-// Coste: 
+// Coste: O(n), n = numero de elementos de la lista
 
 #include <iostream>
 #include <iomanip>
