@@ -113,6 +113,10 @@
     <None Include="Ejercicios\Tema 5\Ej7\1.ans" />
     <None Include="Ejercicios\Tema 5\Ej8\1.ans" />
     <None Include="Ejercicios\Tema 5\Ej8\1.in" />
+    <None Include="Ejercicios\Tema 5\Ej9\1.ans" />
+    <None Include="Ejercicios\Tema 5\Ej9\1.in" />
+    <None Include="Ejercicios\Tema 5\Ej10\1.ans" />
+    <None Include="Ejercicios\Tema 5\Ej10\1.in" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Ejercicios\Tema 4\Ej1\Set.h">
@@ -160,9 +164,12 @@
     <ClInclude Include="Ejercicios\Tema 5\Ej8\deque_eda.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="Ejercicios\Tema 5\Ej10\queue_eda.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ejercicios\Tema 5\Ej8\main508.cpp">
+    <ClCompile Include="Ejercicios\Tema 5\Ej10\main510.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
