@@ -211,6 +211,8 @@
     <None Include="Ejercicios\Tema 4\Ej8\1.in" />
     <None Include="Ejercicios\Tema 5\Ej10\1.ans" />
     <None Include="Ejercicios\Tema 5\Ej10\1.in" />
+    <None Include="Ejercicios\Tema 5\Ej11\1.ans" />
+    <None Include="Ejercicios\Tema 5\Ej11\1.in" />
     <None Include="Ejercicios\Tema 5\Ej6\1.ans" />
     <None Include="Ejercicios\Tema 5\Ej6\1.in" />
     <None Include="Ejercicios\Tema 5\Ej12\1.ans" />
@@ -248,6 +250,8 @@
     <ClInclude Include="Ejercicios\Tema 4\Ej3\polinomio.h" />
     <ClInclude Include="Ejercicios\Tema 4\Ej8\Set.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej10\queue_eda.h" />
+    <ClInclude Include="Ejercicios\Tema 5\Ej11\deque_eda.h" />
+    <ClInclude Include="Ejercicios\Tema 5\Ej11\list_eda.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej12\queue_eda.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej3\LinkedListStack.h" />
     <ClInclude Include="Ejercicios\Tema 5\Ej4\queue_eda.h" />
@@ -261,7 +265,7 @@
     <ClInclude Include="Ejercicios\Tema 6\Ej1\bintree_eda.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ejercicios\Tema 5\Ej10\main510.cpp" />
+    <ClCompile Include="Ejercicios\Tema 5\Ej12\main512.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
