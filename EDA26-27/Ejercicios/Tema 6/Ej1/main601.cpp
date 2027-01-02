@@ -1,6 +1,6 @@
 // Mauro Martinez Montes
 // EDA33
-// Coste: 
+// Coste: O(n), n = numero de nodos
 
 #include <iostream>
 #include <iomanip>
@@ -10,7 +10,33 @@ using namespace std;
 
 template <class T>
 int nodos(bintree<T> const& tree) {
-    ...
+    if (!tree.empty()) {
+        return nodos(tree.left()) + nodos(tree.right()) + 1;
+    }
+    else return 0;
+}
+
+template <class T>
+int hojas(bintree<T> const& tree) {
+    if (!tree.empty()) {
+        int n;
+        n = hojas(tree.right()) + hojas(tree.left());
+
+        if (n == 0) return 1;
+        else return n;
+    }
+    else return 0;
+}
+
+template <class T>
+int altura(bintree<T> const& tree) {
+    if (!tree.empty()) {
+        int r = altura(tree.right()), l = altura(tree.left());
+
+        if (r > l) return r + 1;
+        else return l + 1;
+    }
+    else return 0;
 }
 
 // Resuelve un caso de prueba, leyendo de la entrada la
